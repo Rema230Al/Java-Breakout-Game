@@ -37,7 +37,9 @@ public class Board extends JPanel {
     private GameObject scene;
 
     private int messageTicks;
-    private int bricksBroken;
+
+    // OBSERVER: the subject, it counts the broken bricks
+    private BrickSubject brickSubject;
 
     
     private final LevelBuilder levelBuilder;
@@ -87,6 +89,10 @@ public class Board extends JPanel {
 
         // STATE: the game starts in the playing state
         setState(new PlayingState());
+
+        // OBSERVER CLIENT (slide 72): the observer attaches itself to the subject
+        brickSubject = new BrickSubject();
+        new MessageObserver(brickSubject, this, bricks.length);
 
         timer = new Timer(Commons.PERIOD, new GameCycle());
         timer.start();
@@ -189,7 +195,14 @@ public class Board extends JPanel {
         hideMessageWhenTimeIsUp();
     }
 
-    private void showMessage(String text) {
+    // used by Breakout to attach the score observer
+    BrickSubject getBrickSubject() {
+
+        return brickSubject;
+    }
+
+    // called by MessageObserver
+    void showMessage(String text) {
 
         // DECORATOR CLIENT (slide 52): wrap the tree
         scene = new MessageDecorator(world, text);
@@ -312,17 +325,9 @@ public class Board extends JPanel {
                     }
 
                     bricks[i].setDestroyed(true);
-                    bricksBroken++;
 
-                    if (bricksBroken == 5) {
-
-                        showMessage("Great job!");
-                    }
-
-                    if (bricksBroken == bricks.length / 2) {
-
-                        showMessage("Halfway there!");
-                    }
+                    // OBSERVER: the subject changes and notifies its observers (slide 72: setState)
+                    brickSubject.setBricksBroken(brickSubject.getBricksBroken() + 1);
                 }
             }
         }

@@ -26,7 +26,11 @@ public class Breakout extends JFrame {
         }
 
         // builder handed to Board
-        add(new Board(builder));
+        var board = new Board(builder);
+        add(board);
+
+        // OBSERVER CLIENT (slide 72): the score observer attaches itself to the subject
+        new ScoreObserver(board.getBrickSubject(), this);
 
         setTitle("Breakout");
 
