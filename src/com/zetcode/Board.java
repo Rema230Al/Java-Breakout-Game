@@ -16,15 +16,17 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-// BUILDER CLIENT uses the director 
+// BUILDER CLIENT uses the director
+// STATE: CONTEXT (slide 79: Context, slide 77: TCPConnection)
 public class Board extends JPanel {
 
     private Timer timer;
-    private String message = "Game Over";
     private Ball ball;
     private Paddle paddle;
     private Brick[] bricks;
-    private boolean inGame = true;
+
+    // STATE: the current state (slide 79: private State state)
+    private GameState state;
 
     private static final int MESSAGE_TICKS = 750;
 
@@ -81,7 +83,10 @@ public class Board extends JPanel {
         world.add(paddle);
         world.add(brickGroup);
 
-        showMessage("Use LEFT / RIGHT to move");
+        showMessage("LEFT / RIGHT to move, P to pause");
+
+        // STATE: the game starts in the playing state
+        setState(new PlayingState());
 
         timer = new Timer(Commons.PERIOD, new GameCycle());
         timer.start();
@@ -99,24 +104,28 @@ public class Board extends JPanel {
         g2d.setRenderingHint(RenderingHints.KEY_RENDERING,
                 RenderingHints.VALUE_RENDER_QUALITY);
 
-        if (inGame) {
-
-            drawObjects(g2d);
-        } else {
-
-            gameFinished(g2d);
-        }
+        // STATE: the current state decides what is drawn (slide 77: state->Open())
+        state.draw(this, g2d);
 
         Toolkit.getDefaultToolkit().sync();
     }
 
-    private void drawObjects(Graphics2D g2d) {
+    // called by PlayingState
+    void drawObjects(Graphics2D g2d) {
 
         // COMPOSITE + DECORATOR CLIENT: one call draws the whole tree
         scene.draw(g2d);
     }
 
-    private void gameFinished(Graphics2D g2d) {
+    // called by PausedState
+    void drawPaused(Graphics2D g2d) {
+
+        // DECORATOR CLIENT: wrap the tree with a "Paused" message
+        new MessageDecorator(world, "Paused").draw(g2d);
+    }
+
+    // called by GameOverState
+    void gameFinished(Graphics2D g2d, String message) {
 
         var font = new Font("Verdana", Font.BOLD, 18);
         FontMetrics fontMetrics = this.getFontMetrics(font);
@@ -139,6 +148,12 @@ public class Board extends JPanel {
         @Override
         public void keyPressed(KeyEvent e) {
 
+            if (e.getKeyCode() == KeyEvent.VK_P) {
+
+                // STATE: the current state decides what P does
+                state.pausePressed(Board.this);
+            }
+
             paddle.keyPressed(e);
         }
     }
@@ -154,11 +169,24 @@ public class Board extends JPanel {
 
     private void doGameCycle() {
 
+        // STATE: the current state decides what a tick does
+        state.update(this);
+        repaint();
+    }
+
+    // STATE: change the current state (slide 79: setState)
+    void setState(GameState state) {
+
+        this.state = state;
+    }
+
+    // called by PlayingState
+    void updateGame() {
+
         ball.move();
         paddle.move();
         checkCollision();
         hideMessageWhenTimeIsUp();
-        repaint();
     }
 
     private void showMessage(String text) {
@@ -182,17 +210,17 @@ public class Board extends JPanel {
         }
     }
 
-    private void stopGame() {
+    private void stopGame(String message) {
 
-        inGame = false;
-        timer.stop();
+        // STATE: the game moves to the game over state
+        setState(new GameOverState(message));
     }
 
     private void checkCollision() {
 
         if (ball.getRect().getMaxY() > Commons.BOTTOM_EDGE) {
 
-            stopGame();
+            stopGame("Game Over");
         }
 
         
@@ -205,8 +233,7 @@ public class Board extends JPanel {
 
             if (j == bricks.length) {
 
-                message = "Victory";
-                stopGame();
+                stopGame("Victory");
             }
         }
 
