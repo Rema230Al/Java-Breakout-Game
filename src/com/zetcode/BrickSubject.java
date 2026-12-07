@@ -3,12 +3,12 @@ package com.zetcode;
 import java.util.ArrayList;
 import java.util.List;
 
-// OBSERVER: SUBJECT (slide 68: Subject)
+// OBSERVER: SUBJECT 
 public class BrickSubject {
 
     private List<BrickObserver> observers = new ArrayList<BrickObserver>();
 
-    // the state the observers care about (slide 68: private int state)
+    // the state the observers care about
     private int bricksBroken;
 
     public int getBricksBroken() {

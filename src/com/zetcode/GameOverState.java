@@ -2,7 +2,7 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// STATE: CONCRETE STATE (slide 80: StopState)
+// STATE: CONCRETE STATE 
 public class GameOverState implements GameState {
 
     // "Game Over" or "Victory"

@@ -3,7 +3,7 @@ package com.zetcode;
 import java.awt.Graphics2D;
 
 // SINGLETON CLIENT
-// COMPOSITE: LEAF (slide 37: Developer)
+// COMPOSITE: LEAF 
 public class Ball extends Sprite implements GameObject {
 
     private int xdir;
@@ -74,7 +74,7 @@ public class Ball extends Sprite implements GameObject {
         return ydir;
     }
 
-    // COMPOSITE: LEAF methods (slide 37: Developer)
+    // COMPOSITE: LEAF methods 
     public void draw(Graphics2D g2d) {
         g2d.drawImage(getImage(), getX(), getY(),
                 getImageWidth(), getImageHeight(), null);

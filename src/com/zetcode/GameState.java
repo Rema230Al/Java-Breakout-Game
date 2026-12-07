@@ -2,7 +2,7 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// STATE: STATE INTERFACE (slide 80: State, slide 77: TCPState)
+// STATE: STATE INTERFACE 
 // one method per thing that behaves differently in each state
 public interface GameState {
 

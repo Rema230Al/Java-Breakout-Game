@@ -4,7 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 
 // SINGLETON CLIENT
-// COMPOSITE: LEAF (slide 37: Developer)
+// COMPOSITE: LEAF 
 public class Paddle extends Sprite implements GameObject {
 
     private int dx;

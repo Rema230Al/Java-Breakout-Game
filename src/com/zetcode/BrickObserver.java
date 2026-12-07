@@ -1,6 +1,6 @@
 package com.zetcode;
 
-// OBSERVER: OBSERVER (slide 69: Observer)
+// OBSERVER: OBSERVER 
 public abstract class BrickObserver {
 
     protected BrickSubject subject;

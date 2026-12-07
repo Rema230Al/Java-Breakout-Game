@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-// COMPOSITE: COMPOSITE (slides 38-39: Manager)
+// COMPOSITE: COMPOSITE 
 public class GameObjectGroup implements GameObject {
 
     List<GameObject> gameObjects = new ArrayList<GameObject>();

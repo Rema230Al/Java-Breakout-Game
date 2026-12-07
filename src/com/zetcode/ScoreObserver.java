@@ -2,7 +2,7 @@ package com.zetcode;
 
 import javax.swing.JFrame;
 
-// OBSERVER: CONCRETE OBSERVER (slide 70: OctalObserver)
+// OBSERVER: CONCRETE OBSERVER 
 // shows the score in the window title
 public class ScoreObserver extends BrickObserver {
 

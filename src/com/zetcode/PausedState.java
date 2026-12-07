@@ -2,7 +2,7 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// STATE: CONCRETE STATE (slide 80: StopState)
+// STATE: CONCRETE STATE 
 public class PausedState implements GameState {
 
     // nothing moves while paused
@@ -12,7 +12,7 @@ public class PausedState implements GameState {
         board.drawPaused(g2d);
     }
 
-    // changes the context's state (slide 80: context.setState)
+    // changes the context's state 
     public void pausePressed(Board board) {
         board.setState(new PlayingState());
     }

@@ -17,7 +17,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 // BUILDER CLIENT uses the director
-// STATE: CONTEXT (slide 79: Context, slide 77: TCPConnection)
+// STATE: CONTEXT 
 public class Board extends JPanel {
 
     private Timer timer;
@@ -25,7 +25,7 @@ public class Board extends JPanel {
     private Paddle paddle;
     private Brick[] bricks;
 
-    // STATE: the current state (slide 79: private State state)
+    // STATE: the current state 
     private GameState state;
 
     private static final int MESSAGE_TICKS = 750;
@@ -67,14 +67,13 @@ public class Board extends JPanel {
         var director = new LevelDirector(levelBuilder);
         director.makeLevel();
 
-        //هنا كل المعمعة خلصت بس نستخرج الليفل
         Level level = director.getLevel();
 
         paddle = level.getPaddle();
         ball = level.getBall();
         bricks = level.getBricks();
 
-        // COMPOSITE CLIENT (slide 40): build the tree
+        // COMPOSITE CLIENT : build the tree
         GameObject brickGroup = new GameObjectGroup();
         for (int i = 0; i < bricks.length; i++) {
             brickGroup.add(bricks[i]);
@@ -90,7 +89,7 @@ public class Board extends JPanel {
         // STATE: the game starts in the playing state
         setState(new PlayingState());
 
-        // OBSERVER CLIENT (slide 72): the observer attaches itself to the subject
+        // OBSERVER CLIENT : the observer attaches itself to the subject
         brickSubject = new BrickSubject();
         new MessageObserver(brickSubject, this, bricks.length);
 
@@ -110,7 +109,7 @@ public class Board extends JPanel {
         g2d.setRenderingHint(RenderingHints.KEY_RENDERING,
                 RenderingHints.VALUE_RENDER_QUALITY);
 
-        // STATE: the current state decides what is drawn (slide 77: state->Open())
+        // STATE: the current state decides what is drawn 
         state.draw(this, g2d);
 
         Toolkit.getDefaultToolkit().sync();
@@ -180,7 +179,7 @@ public class Board extends JPanel {
         repaint();
     }
 
-    // STATE: change the current state (slide 79: setState)
+    // STATE: change the current state 
     void setState(GameState state) {
 
         this.state = state;
@@ -204,7 +203,7 @@ public class Board extends JPanel {
     // called by MessageObserver
     void showMessage(String text) {
 
-        // DECORATOR CLIENT (slide 52): wrap the tree
+        // DECORATOR CLIENT : wrap the tree
         scene = new MessageDecorator(world, text);
         messageTicks = MESSAGE_TICKS;
     }
@@ -217,7 +216,7 @@ public class Board extends JPanel {
 
             if (messageTicks == 0) {
 
-                // DECORATOR: responsibility withdrawn (slide 54)
+                // DECORATOR: responsibility withdrawn 
                 scene = world;
             }
         }
@@ -326,7 +325,7 @@ public class Board extends JPanel {
 
                     bricks[i].setDestroyed(true);
 
-                    // OBSERVER: the subject changes and notifies its observers (slide 72: setState)
+                    // OBSERVER: the subject changes and notifies its observers
                     brickSubject.setBricksBroken(brickSubject.getBricksBroken() + 1);
                 }
             }

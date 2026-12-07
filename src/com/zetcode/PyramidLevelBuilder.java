@@ -14,19 +14,16 @@ public class PyramidLevelBuilder implements LevelBuilder {
         this.level = new Level();
     }
 
-    // STEP 1
     @Override
     public void buildPaddle() {
         level.setPaddle(new Paddle());
     }
 
-    //STEP 2
     @Override
     public void buildBall() {
         level.setBall(new Ball());
     }
 
-    //STEP 3
     @Override
     public void buildBricks() {
 

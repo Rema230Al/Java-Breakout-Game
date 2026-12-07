@@ -2,7 +2,7 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// STATE: CONCRETE STATE (slide 81: StartState)
+// STATE: CONCRETE STATE 
 public class PlayingState implements GameState {
 
     public void update(Board board) {
@@ -13,7 +13,7 @@ public class PlayingState implements GameState {
         board.drawObjects(g2d);
     }
 
-    // changes the context's state (slide 81: context.setState)
+    // changes the context's state 
     public void pausePressed(Board board) {
         board.setState(new PausedState());
     }

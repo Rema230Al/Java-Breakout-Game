@@ -4,7 +4,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 
-// DECORATOR: CONCRETE DECORATOR (slide 51: RedShapeDecorator)
+// DECORATOR: CONCRETE DECORATOR 
 public class MessageDecorator extends GameObjectDecorator {
 
     private String message;
@@ -20,7 +20,7 @@ public class MessageDecorator extends GameObjectDecorator {
         drawMessage(g2d);
     }
 
-    // DECORATOR: ADDED BEHAVIOR (slide 51: setRedBorder)
+    // DECORATOR: ADDED BEHAVIOR 
     private void drawMessage(Graphics2D g2d) {
 
         var font = new Font("Verdana", Font.PLAIN, 11);

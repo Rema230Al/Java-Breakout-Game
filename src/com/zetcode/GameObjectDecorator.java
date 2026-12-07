@@ -2,7 +2,7 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// DECORATOR: DECORATOR (slide 50: ShapeDecorator)
+// DECORATOR: DECORATOR 
 public abstract class GameObjectDecorator implements GameObject {
 
     protected GameObject decoratedObject;
