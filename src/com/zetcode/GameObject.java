@@ -2,8 +2,8 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// COMPOSITE: COMPONENT 
-// DECORATOR: COMPONENT 
+// composite component
+// decorator component
 public interface GameObject {
 
     public void draw(Graphics2D g2d);

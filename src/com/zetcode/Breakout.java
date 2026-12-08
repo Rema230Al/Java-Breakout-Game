@@ -16,7 +16,7 @@ public class Breakout extends JFrame {
 
         String layout = ask("Choose a layout", new String[] {"Classic grid", "Pyramid"});
 
-        //CONCRETE BUILDER is chosen here
+        // concrete builder is chosen here
         LevelBuilder builder;
 
         if (layout.equals("Pyramid")) {
@@ -25,11 +25,11 @@ public class Breakout extends JFrame {
             builder = new ClassicLevelBuilder();
         }
 
-        // builder handed to Board
+        // builder handed to board
         var board = new Board(builder);
         add(board);
 
-        // OBSERVER CLIENT 
+        // observer client
         new ScoreObserver(board.getBrickSubject(), this);
 
         setTitle("Breakout");

@@ -3,7 +3,7 @@ package com.zetcode;
 import java.util.ArrayList;
 import java.util.List;
 
-// OBSERVER: SUBJECT 
+// subject
 public class BrickSubject {
 
     private List<BrickObserver> observers = new ArrayList<BrickObserver>();

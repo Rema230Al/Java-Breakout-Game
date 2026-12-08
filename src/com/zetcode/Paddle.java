@@ -3,8 +3,8 @@ package com.zetcode;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 
-// SINGLETON CLIENT
-// COMPOSITE: LEAF 
+// singleton client
+// composite leaf
 public class Paddle extends Sprite implements GameObject {
 
     private int dx;
@@ -80,7 +80,7 @@ public class Paddle extends Sprite implements GameObject {
         y = Commons.INIT_PADDLE_Y;
     }
 
-    // COMPOSITE: LEAF methods (slide 37: Developer)
+    // composite leaf methods
     public void draw(Graphics2D g2d) {
         g2d.drawImage(getImage(), getX(), getY(),
                 getImageWidth(), getImageHeight(), null);

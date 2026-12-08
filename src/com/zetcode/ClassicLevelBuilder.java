@@ -1,12 +1,12 @@
 package com.zetcode;
 
-// CONCRETE BUILDER 1 
+// concrete builder 1
 public class ClassicLevelBuilder implements LevelBuilder {
 
     private static final int ROWS = 5;
     private static final int COLS = 6;
 
-    // PRODUCT being built
+    // product being built
     private final Level level;
 
 

@@ -1,6 +1,6 @@
 package com.zetcode;
 
-// OBSERVER: OBSERVER 
+// observer interface
 public abstract class BrickObserver {
 
     protected BrickSubject subject;

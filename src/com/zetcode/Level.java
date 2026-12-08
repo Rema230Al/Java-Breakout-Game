@@ -1,6 +1,6 @@
 package com.zetcode;
 
-// BUILDER PRODUCT 
+// builder product
 public class Level {
 
     private Paddle paddle;
@@ -20,7 +20,7 @@ public class Level {
         this.bricks = bricks;
     }
 
-    //called by Board
+    // called by board
     Paddle getPaddle() {
         return paddle;
     }

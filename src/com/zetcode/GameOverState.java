@@ -2,10 +2,10 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// STATE: CONCRETE STATE 
+// concrete state
 public class GameOverState implements GameState {
 
-    // "Game Over" or "Victory"
+    // game over or victory
     private String message;
 
     public GameOverState(String message) {

@@ -1,6 +1,6 @@
 package com.zetcode;
 
-// OBSERVER: CONCRETE OBSERVER 
+// concrete observer
 // shows a message in the game
 public class MessageObserver extends BrickObserver {
 

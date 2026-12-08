@@ -1,6 +1,6 @@
 package com.zetcode;
 
-// BUILDER INTERFACE 
+// builder interface
 public interface LevelBuilder {
 
 

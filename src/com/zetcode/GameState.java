@@ -2,7 +2,7 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// STATE: STATE INTERFACE 
+// state interface
 // one method per thing that behaves differently in each state
 public interface GameState {
 
@@ -12,6 +12,6 @@ public interface GameState {
     // every repaint
     public void draw(Board board, Graphics2D g2d);
 
-    // the P key
+    // the p key
     public void pausePressed(Board board);
 }
