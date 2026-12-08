@@ -2,7 +2,6 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// decorator
 public abstract class GameObjectDecorator implements GameObject {
 
     protected GameObject decoratedObject;
@@ -15,7 +14,6 @@ public abstract class GameObjectDecorator implements GameObject {
         decoratedObject.draw(g2d);
     }
 
-    // passed to wrapped object
     public void add(GameObject gameObject) {
         decoratedObject.add(gameObject);
     }

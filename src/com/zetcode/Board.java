@@ -16,7 +16,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-// builder client uses the director
 // state context
 public class Board extends JPanel {
 
@@ -30,10 +29,8 @@ public class Board extends JPanel {
 
     private static final int MESSAGE_TICKS = 750;
 
-    // composite tree
     private GameObject world;
 
-    // tree with or without a message
     private GameObject scene;
 
     private int messageTicks;
@@ -44,7 +41,6 @@ public class Board extends JPanel {
     
     private final LevelBuilder levelBuilder;
 
-    // builder received from breakout
     public Board(LevelBuilder levelBuilder) {
 
         this.levelBuilder = levelBuilder;
@@ -73,7 +69,6 @@ public class Board extends JPanel {
         ball = level.getBall();
         bricks = level.getBricks();
 
-        // composite client build tree
         GameObject brickGroup = new GameObjectGroup();
         for (int i = 0; i < bricks.length; i++) {
             brickGroup.add(bricks[i]);
@@ -118,14 +113,12 @@ public class Board extends JPanel {
     // called by playing state
     void drawObjects(Graphics2D g2d) {
 
-        // composite and decorator client draw tree
         scene.draw(g2d);
     }
 
     // called by paused state
     void drawPaused(Graphics2D g2d) {
 
-        // decorator client paused message
         new MessageDecorator(world, "Paused").draw(g2d);
     }
 
@@ -203,7 +196,6 @@ public class Board extends JPanel {
     // called by message observer
     void showMessage(String text) {
 
-        // decorator client wrap tree
         scene = new MessageDecorator(world, text);
         messageTicks = MESSAGE_TICKS;
     }
@@ -216,7 +208,6 @@ public class Board extends JPanel {
 
             if (messageTicks == 0) {
 
-                // decorator responsibility withdrawn
                 scene = world;
             }
         }

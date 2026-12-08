@@ -1,12 +1,10 @@
 package com.zetcode;
 
-// concrete builder 2
 public class PyramidLevelBuilder implements LevelBuilder {
 
     private static final int ROWS = 5;
     private static final int BRICK_COUNT = 2 + 3 + 4 + 5 + 6;
 
-    // product being built
     private final Level level;
 
     

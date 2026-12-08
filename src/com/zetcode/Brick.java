@@ -2,8 +2,6 @@ package com.zetcode;
 
 import java.awt.Graphics2D;
 
-// singleton client
-// composite leaf
 public class Brick extends Sprite implements GameObject {
 
     private boolean destroyed;
@@ -41,7 +39,6 @@ public class Brick extends Sprite implements GameObject {
         destroyed = val;
     }
 
-    // composite leaf methods
     public void draw(Graphics2D g2d) {
         if (!isDestroyed()) {
 

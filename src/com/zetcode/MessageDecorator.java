@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 
-// concrete decorator
 public class MessageDecorator extends GameObjectDecorator {
 
     private String message;
@@ -20,7 +19,6 @@ public class MessageDecorator extends GameObjectDecorator {
         drawMessage(g2d);
     }
 
-    // decorator added behavior
     private void drawMessage(Graphics2D g2d) {
 
         var font = new Font("Verdana", Font.PLAIN, 11);

@@ -1,13 +1,11 @@
 package com.zetcode;
 
-// builder product
 public class Level {
 
     private Paddle paddle;
     private Ball ball;
     private Brick[] bricks;
 
-    // called by the builder
     void setPaddle(Paddle paddle) {
         this.paddle = paddle;
     }
@@ -20,7 +18,6 @@ public class Level {
         this.bricks = bricks;
     }
 
-    // called by board
     Paddle getPaddle() {
         return paddle;
     }

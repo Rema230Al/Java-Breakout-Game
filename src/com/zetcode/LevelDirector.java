@@ -1,6 +1,5 @@
 package com.zetcode;
 
-// director
 public class LevelDirector {
 
     
@@ -11,7 +10,6 @@ public class LevelDirector {
     }
 
   
-    // runs the code of whichever builder was passed in
     public void makeLevel() {
         builder.buildPaddle();
         builder.buildBall();

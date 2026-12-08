@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-// composite
 public class GameObjectGroup implements GameObject {
 
     List<GameObject> gameObjects = new ArrayList<GameObject>();
@@ -22,7 +21,6 @@ public class GameObjectGroup implements GameObject {
         return gameObjects.get(i);
     }
 
-    // draws every child
     public void draw(Graphics2D g2d) {
 
         Iterator<GameObject> gameObjectIterator = gameObjects.iterator();

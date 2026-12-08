@@ -3,7 +3,6 @@ package com.zetcode;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 
-// the singleton
 public class ResourceManager {
 
    

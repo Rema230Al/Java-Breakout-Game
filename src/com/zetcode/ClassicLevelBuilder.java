@@ -1,12 +1,10 @@
 package com.zetcode;
 
-// concrete builder 1
 public class ClassicLevelBuilder implements LevelBuilder {
 
     private static final int ROWS = 5;
     private static final int COLS = 6;
 
-    // product being built
     private final Level level;
 
 
